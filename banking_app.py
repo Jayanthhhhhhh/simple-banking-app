@@ -27,6 +27,30 @@ class BankAccount:
     def display_balance(self):
         print(f"🏦 Current Balance: ${self.balance:.2f}")
 
+    def apply_for_loan(self):
+        print("\n--- 📝 Loan Application Feature ---")
+        # Set max loan eligibility threshold (e.g., 5 times their current balance)
+        max_eligible = self.balance * 5
+        
+        if max_eligible <= 0:
+            print("❌ Loan Denied: You need a positive balance to be eligible for a loan.")
+            return
+
+        print(f"Based on your current balance, you are eligible to borrow up to: ${max_eligible:.2f}")
+        
+        try:
+            requested_amount = float(input("Enter the loan amount you wish to apply for: $"))
+            if requested_amount <= 0:
+                print("❌ Invalid Amount: Loan request must be greater than $0.")
+            elif requested_amount > max_eligible:
+                print(f"❌ Loan Denied: Requested amount exceeds your maximum eligibility of ${max_eligible:.2f}.")
+            else:
+                self.balance += requested_amount
+                print(f"🎉 Loan Approved! ${requested_amount:.2f} has been credited to your account.")
+                self.display_balance()
+        except ValueError:
+            print("❌ Invalid input. Please enter a valid number.")
+
 
 def main():
     print("=== Welcome to the Simple Banking Application ===")
@@ -42,9 +66,10 @@ def main():
         print("1. Deposit Money")
         print("2. Withdraw Money")
         print("3. Display Account Balance")
-        print("4. Exit")
+        print("4. Apply for a Loan")
+        print("5. Exit")
         
-        choice = input("Select an option (1-4): ").strip()
+        choice = input("Select an option (1-5): ").strip()
         
         if choice == '1':
             try:
@@ -61,6 +86,8 @@ def main():
         elif choice == '3':
             account.display_balance()
         elif choice == '4':
+            account.apply_for_loan()
+        elif choice == '5':
             print(f"\nThank you for banking with us, {account.account_holder}! Goodbye.")
             break
         else:
